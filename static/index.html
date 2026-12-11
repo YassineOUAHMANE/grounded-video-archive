@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Search timestamped video transcripts and inspect the evidence behind every result.">
+    <title>Grounded Video Archive</title>
+    <style>
+      :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #172033; background: #f3f6fb; }
+      body { margin: 0; }
+      main { max-width: 880px; margin: 0 auto; padding: 48px 20px; }
+      header { margin-bottom: 28px; }
+      h1 { margin-bottom: 8px; letter-spacing: -0.035em; }
+      .intro, .note { color: #4c5870; line-height: 1.55; }
+      form { display: flex; gap: 10px; }
+      input { flex: 1; min-width: 0; padding: 13px 15px; border: 1px solid #bdc8d9; border-radius: 9px; font: inherit; }
+      button { padding: 12px 18px; border: 0; border-radius: 9px; color: white; background: #254fc5; font: inherit; font-weight: 650; cursor: pointer; }
+      button:disabled { opacity: .6; cursor: wait; }
+      #status { min-height: 25px; margin: 18px 0 10px; font-weight: 650; }
+      article { margin: 12px 0; padding: 18px; border: 1px solid #dfe5ef; border-radius: 12px; background: white; }
+      article h2 { margin: 0 0 6px; font-size: 1.1rem; }
+      .meta { color: #465777; font-size: .9rem; }
+      .evidence { margin: 14px 0 0; padding-left: 13px; border-left: 3px solid #8ca9f0; line-height: 1.5; }
+      .confidence { display: inline-block; margin-top: 12px; color: #4c5870; font-size: .85rem; }
+      .note { margin-top: 30px; font-size: .9rem; }
+      @media (max-width: 560px) { form { flex-direction: column; } main { padding-top: 30px; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Grounded Video Archive</h1>
+        <p class="intro">Search a small demo archive. Every match shows its transcript, timestamp, and catalogue notes so you can inspect the evidence instead of trusting a generated summary.</p>
+      </header>
+      <form id="search-form">
+        <input id="query" name="query" maxlength="300" placeholder="Try: harbor map surveyor" required>
+        <button id="submit" type="submit">Search archive</button>
+      </form>
+      <div id="status" role="status" aria-live="polite"></div>
+      <section id="results" aria-label="Search results"></section>
+      <p class="note">Demo corpus uses synthetic transcript and frame-description records. The match score is lexical query-term coverage, not a calibrated probability. Named entities are shown only with the supplied supporting catalogue note.</p>
+    </main>
+    <script>
+      const form = document.querySelector("#search-form");
+      const queryInput = document.querySelector("#query");
+      const submit = document.querySelector("#submit");
+      const status = document.querySelector("#status");
+      const results = document.querySelector("#results");
+
+      function addText(parent, tag, text, className = "") {
+        const element = document.createElement(tag);
+        element.textContent = text;
+        if (className) element.className = className;
+        parent.append(element);
+        return element;
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        results.replaceChildren();
+        status.textContent = "Searching…";
+        submit.disabled = true;
+        try {
+          const params = new URLSearchParams({ query: queryInput.value });
+          const response = await fetch(`/search?${params}`);
+          const payload = await response.json();
+          if (!response.ok) throw new Error(payload.detail || "Search failed.");
+          if (payload.abstained) {
+            status.textContent = "No sufficiently relevant evidence found. Try different terms.";
+            return;
+          }
+          status.textContent = `${payload.results.length} evidence-backed segment(s) found.`;
+          for (const result of payload.results) {
+            const card = document.createElement("article");
+            addText(card, "h2", result.title);
+            addText(card, "div", `${result.video_id} · ${result.timestamp} · entities: ${result.entities.join(", ") || "none attributed"}`, "meta");
+            addText(card, "p", `Transcript: ${result.transcript}`, "evidence");
+            if (result.frame_caption) addText(card, "p", `Frame note: ${result.frame_caption}`, "evidence");
+            if (result.attribution_evidence) addText(card, "p", `Attribution support: ${result.attribution_evidence}`, "evidence");
+            addText(card, "span", `Query-term coverage: ${Math.round(result.confidence * 100)}%`, "confidence");
+            results.append(card);
+          }
+        } catch (error) {
+          status.textContent = error.message;
+        } finally {
+          submit.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,82 @@
+[
+  {
+    "video_id": "archive-tour-01",
+    "title": "A Short History of the City Archive",
+    "start_seconds": 18,
+    "end_seconds": 42,
+    "transcript": "The municipal archive began cataloguing paper maps in the early twentieth century. Curator Lina Moreau explains how the collection moved into a public reading room.",
+    "frame_caption": "Curator stands beside a wall-sized map of the old harbor.",
+    "entities": ["Lina Moreau"],
+    "attribution_evidence": "The supplied transcript identifies Lina Moreau as the curator speaking in this segment."
+  },
+  {
+    "video_id": "archive-tour-01",
+    "title": "A Short History of the City Archive",
+    "start_seconds": 63,
+    "end_seconds": 89,
+    "transcript": "The harbor map was drawn by surveyor Émile Laurent in 1912. Its marginal notes record the names of streets that no longer exist.",
+    "frame_caption": "Close-up of the harbor map and its handwritten marginal notes.",
+    "entities": ["Émile Laurent"],
+    "attribution_evidence": "The transcript names Émile Laurent as the map's surveyor."
+  },
+  {
+    "video_id": "river-restoration-02",
+    "title": "Restoring the Riverbank",
+    "start_seconds": 31,
+    "end_seconds": 58,
+    "transcript": "Ecologist Samira Benali describes the planted buffer zone. Native reeds slow runoff and provide shelter for young fish during the spring flood.",
+    "frame_caption": "Reeds and a marked monitoring post beside a restored riverbank.",
+    "entities": ["Samira Benali"],
+    "attribution_evidence": "The supplied transcript identifies Samira Benali as the ecologist describing the restoration."
+  },
+  {
+    "video_id": "river-restoration-02",
+    "title": "Restoring the Riverbank",
+    "start_seconds": 84,
+    "end_seconds": 109,
+    "transcript": "Volunteers count juvenile fish at three monitoring stations. The spring survey compares water levels with last year's flood measurements.",
+    "frame_caption": "A volunteer records a fish count on a waterproof field sheet.",
+    "entities": [],
+    "attribution_evidence": ""
+  },
+  {
+    "video_id": "observatory-night-03",
+    "title": "Night at the Observatory",
+    "start_seconds": 12,
+    "end_seconds": 37,
+    "transcript": "Engineer Noor Haddad aligns the small telescope before the public session. The guide explains why the Moon appears brighter near the horizon.",
+    "frame_caption": "A small telescope points above the observatory roof at dusk.",
+    "entities": ["Noor Haddad"],
+    "attribution_evidence": "The supplied transcript identifies Noor Haddad as the engineer aligning the telescope."
+  },
+  {
+    "video_id": "observatory-night-03",
+    "title": "Night at the Observatory",
+    "start_seconds": 55,
+    "end_seconds": 81,
+    "transcript": "Visitors compare lunar craters through the eyepiece. Atmospheric scattering changes the Moon's apparent color, but does not make it physically larger.",
+    "frame_caption": "Visitors take turns looking through the telescope.",
+    "entities": [],
+    "attribution_evidence": ""
+  },
+  {
+    "video_id": "community-workshop-04",
+    "title": "Repair Cafe: Learning to Fix Things",
+    "start_seconds": 22,
+    "end_seconds": 49,
+    "transcript": "Workshop host David Chen shows how to check a lamp's cable before replacing a switch. The demonstration uses a disconnected lamp and an inexpensive continuity tester.",
+    "frame_caption": "Hands inspect a lamp cable at a shared repair table.",
+    "entities": ["David Chen"],
+    "attribution_evidence": "The supplied transcript identifies David Chen as the workshop host."
+  },
+  {
+    "video_id": "community-workshop-04",
+    "title": "Repair Cafe: Learning to Fix Things",
+    "start_seconds": 71,
+    "end_seconds": 95,
+    "transcript": "The repair cafe records each donated appliance and whether it can be safely reused. Volunteers share repair notes so the next team can learn from the attempt.",
+    "frame_caption": "A volunteer writes a repair note on the workshop intake sheet.",
+    "entities": [],
+    "attribution_evidence": ""
+  }
+]

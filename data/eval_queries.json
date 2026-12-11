@@ -1,0 +1,7 @@
+[
+  {"query": "harbor map surveyor", "expected_video_id": "archive-tour-01"},
+  {"query": "native reeds riverbank fish", "expected_video_id": "river-restoration-02"},
+  {"query": "lunar crater telescope moon", "expected_video_id": "observatory-night-03"},
+  {"query": "repair lamp cable switch", "expected_video_id": "community-workshop-04"},
+  {"query": "completely unrelated volcano submarine", "expected_video_id": null}
+]
