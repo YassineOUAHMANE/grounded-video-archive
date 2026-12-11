@@ -6,6 +6,12 @@ This runnable archive explorer combines full-text retrieval across transcript, t
 
 > **Scope:** this demo uses a small synthetic dataset; it does not contain real video, run speech recognition, or perform computer vision. Frame descriptions are supplied annotations. The score is lexical query-term coverage, not a calibrated probability or semantic relevance guarantee.
 
+## Animated walkthrough
+
+![Illustrative animation of searching the synthetic archive for a harbor map, selecting a timestamped segment, and inspecting its transcript and curated frame-note evidence.](docs/archive-search-demo.gif)
+
+This animation illustrates the demo flow using synthetic archive records; it is not footage from a real video collection.
+
 ## Preview
 
 ![Screenshot of the running Grounded Video Archive search page.](docs/ui-preview.png)
