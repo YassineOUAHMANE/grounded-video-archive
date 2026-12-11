@@ -6,6 +6,16 @@ This runnable archive explorer combines full-text retrieval across transcript, t
 
 > **Scope:** this demo uses a small synthetic dataset; it does not contain real video, run speech recognition, or perform computer vision. Frame descriptions are supplied annotations. The score is lexical query-term coverage, not a calibrated probability or semantic relevance guarantee.
 
+## Preview
+
+![Screenshot of the running Grounded Video Archive search page.](docs/ui-preview.png)
+
+The page above is captured from the running app. Search the demo from the browser to see timestamped matches and their transcript and catalogue evidence.
+
+## Architecture
+
+![Grounded Video Archive flow: validated segment JSON is indexed by SQLite FTS5, searched through FastAPI, and displayed as evidence-backed results or an explicit abstention.](docs/architecture.svg)
+
 ## Run locally
 
 Requires Python 3.11+ and SQLite built with FTS5 (included with standard Python builds).
@@ -27,13 +37,6 @@ curl 'http://127.0.0.1:8000/healthz'
 FastAPI's interactive endpoint documentation is at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
 `make test` runs the API and retrieval tests. `make evaluate` runs the versioned retrieval query set and reports hit@1 and abstention rate. `docker build -t grounded-video-archive . && docker run --rm -p 8000:8000 grounded-video-archive` runs the same demo in a container.
-
-## Architecture
-
-```text
-data/archive.json -> validated segment loader -> SQLite FTS5 index
-                                             -> FastAPI /search -> evidence-first UI
-```
 
 - Every match carries a video ID, original time range, transcript excerpt, and optional frame note.
 - The result's `confidence` is the fraction of unique query terms found in the matched metadata/transcript. Tune `abstain_below` to change the coverage threshold; it is intentionally labeled as a lexical coverage score.

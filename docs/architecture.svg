@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="title description">
+  <title id="title">Grounded Video Archive architecture</title>
+  <desc id="description">Synthetic JSON segment records are validated and loaded into a local SQLite FTS5 index. Search queries go through FastAPI, return evidence-backed transcript and frame-note matches if their lexical coverage clears a threshold, or abstain. A browser UI displays timestamped evidence.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f7fbff"/>
+      <stop offset="1" stop-color="#edf6f5"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="#6a8293"/>
+    </marker>
+    <style>
+      .label { font: 700 17px Inter, ui-sans-serif, system-ui, sans-serif; fill: #142a38; }
+      .sub { font: 14px Inter, ui-sans-serif, system-ui, sans-serif; fill: #4a6373; }
+      .cap { font: 700 12px Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: 1.4px; fill: #526f80; }
+      .box { stroke: #c9dbe3; stroke-width: 1.5; rx: 16; }
+      .wire { fill: none; stroke: #6a8293; stroke-width: 2.5; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="470" rx="26" fill="url(#bg)"/>
+  <text x="54" y="58" class="cap">LOCAL SEARCH · SOURCE EVIDENCE · EXPLICIT ABSTENTION</text>
+
+  <rect x="54" y="151" width="183" height="140" class="box" fill="#fff"/>
+  <text x="77" y="190" class="label">Segment JSON</text>
+  <text x="77" y="220" class="sub">transcript + time range</text>
+  <text x="77" y="243" class="sub">frame note + entities</text>
+  <text x="77" y="266" class="sub">synthetic demo records</text>
+
+  <rect x="290" y="151" width="190" height="140" class="box" fill="#eaf4fb"/>
+  <text x="314" y="190" class="label">Validated loader</text>
+  <text x="314" y="220" class="sub">required fields</text>
+  <text x="314" y="243" class="sub">valid start / end time</text>
+  <text x="314" y="266" class="sub">typed segment records</text>
+
+  <rect x="533" y="151" width="180" height="140" class="box" fill="#e9f7f0"/>
+  <text x="557" y="190" class="label">SQLite FTS5</text>
+  <text x="557" y="220" class="sub">title · transcript</text>
+  <text x="557" y="243" class="sub">frame note · entities</text>
+  <text x="557" y="266" class="sub">no embeddings needed</text>
+
+  <rect x="766" y="151" width="165" height="140" class="box" fill="#f0edff"/>
+  <text x="791" y="190" class="label">FastAPI</text>
+  <text x="791" y="220" class="sub">/search + /healthz</text>
+  <text x="791" y="243" class="sub">coverage threshold</text>
+  <text x="791" y="266" class="sub">evidence or abstain</text>
+
+  <rect x="984" y="151" width="164" height="140" class="box" fill="#fff"/>
+  <text x="1008" y="190" class="label">Browser UI</text>
+  <text x="1008" y="220" class="sub">timestamped hits</text>
+  <text x="1008" y="243" class="sub">transcript + notes</text>
+  <text x="1008" y="266" class="sub">or no-match state</text>
+
+  <path d="M237 221H282" class="wire"/>
+  <path d="M480 221H525" class="wire"/>
+  <path d="M713 221H758" class="wire"/>
+  <path d="M931 221H976" class="wire"/>
+
+  <rect x="290" y="345" width="641" height="60" rx="14" fill="#fff" stroke="#d5e1e8"/>
+  <text x="318" y="382" class="sub" style="font-size:15px">
+    Query → ranked segments → inspectable evidence; no match → explicit abstention
+  </text>
+</svg>
